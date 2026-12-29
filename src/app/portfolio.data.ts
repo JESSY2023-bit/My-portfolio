@@ -187,8 +187,6 @@ export const MILESTONES: Milestone[] = [
     head: true,
     details: [
       { fr: 'Développement de fonctionnalités sur des API NestJS / MongoDB utilisées en production', en: 'Building features on NestJS / MongoDB APIs running in production' },
-      { fr: 'Contrôles de validation et de conformité des données, traçabilité et audit des actions', en: 'Data validation and compliance checks, action tracking and auditing' },
-      { fr: 'Intégration d’API tierces de paiement et fiabilisation de la gestion d’erreurs', en: 'Third-party payment API integration and sturdier error handling' },
       { fr: 'Optimisation de requêtes, correction d’anomalies et diagnostic d’incidents à partir des logs', en: 'Query optimisation, bug fixing and incident diagnosis from server logs' },
       { fr: 'Travail par tickets, pull requests et revue de code en équipe', en: 'Ticket-based work, pull requests and team code review' },
     ],
