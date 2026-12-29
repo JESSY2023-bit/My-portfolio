@@ -158,13 +158,18 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: { fr: 'Dans mes projets', en: 'In my projects' },
-    context: { fr: 'Mis en œuvre sur ArchiFlow, E-KMER et ce site', en: 'Used on ArchiFlow, E-KMER and this site' },
-    items: ['Python', 'Django REST Framework', 'PostgreSQL', 'JWT', 'React', 'Zustand', 'Recharts', 'Tailwind CSS', 'DaisyUI', 'i18next'],
+    context: { fr: 'Mis en œuvre sur ArchiFlow, ALIMMA, E-KMER et ce site', en: 'Used on ArchiFlow, ALIMMA, E-KMER and this site' },
+    items: [
+      'Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'Redis', 'JWT',
+      { fr: 'Gestion des rôles et permissions', en: 'Role-based access control' },
+      'React', 'Vite', 'Redux Toolkit', 'Zustand', 'Recharts', 'Tailwind CSS', 'DaisyUI', 'i18next',
+      { fr: 'Développement assisté par IA (Claude Code)', en: 'AI-assisted development (Claude Code)' },
+    ],
   },
   {
     title: { fr: 'Qualité et DevOps', en: 'Quality and DevOps' },
     context: { fr: 'Mis en place de bout en bout sur ArchiFlow', en: 'Set up end to end on ArchiFlow' },
-    items: ['Docker', 'GitHub Actions (CI/CD)', 'Pytest', 'Vitest', 'Playwright', 'Nginx', { fr: 'Audit de sécurité', en: 'Security auditing' }],
+    items: ['Docker', 'Docker Compose', 'GitHub Actions (CI/CD)', 'Pytest', 'Vitest', 'Playwright', 'Nginx', 'Caddy (HTTPS)', { fr: 'Sauvegarde et restauration', en: 'Backup and restore' }, { fr: 'Audit de sécurité', en: 'Security auditing' }],
   },
   {
     title: { fr: 'Conception', en: 'Design' },
