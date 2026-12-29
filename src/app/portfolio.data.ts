@@ -7,7 +7,11 @@ export interface Portrait {
   narrow: string;
   alt: Text;
 }
-export const PORTRAIT: Portrait | null = null;
+export const PORTRAIT: Portrait | null = {
+  wide: '/portrait.webp',
+  narrow: '/portrait-mobile.webp',
+  alt: { fr: 'Portrait de Jessy Odriv, la main au menton', en: 'Portrait of Jessy Odriv, hand on chin' },
+};
 
 export interface Project {
   title: Text;
