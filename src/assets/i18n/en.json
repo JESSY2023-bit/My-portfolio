@@ -20,12 +20,11 @@
   "factPlaceValue": "Douala, Cameroon",
   "projectsTitle": "Projects",
   "projectsIntro": "My client work is confidential. Here is what I’ve built on my own and with a team.",
-  "viewCode": "View the code on GitHub",
   "noRepo": "Code not public",
   "skillsTitle": "Skills",
   "skillsIntro": "Grouped by where I’ve actually used them.",
   "pathTitle": "Path",
-  "pathIntro": "My history, read like a git log: the main branch for studies, side branches for hands-on work.",
+  "pathIntro": "Read it like a git log: the main branch for studies, side branches for hands-on work.",
   "mainBranch": "main",
   "workBranch": "field",
   "contactTitle": "Let’s work together",
@@ -34,5 +33,5 @@
   "language": "Passer en français",
   "menu": "Open menu",
   "footer": "Designed and built by Jessy Odriv with Angular.",
-  "badgePr": "Pull request approved"
+  "skip": "Skip to content"
 }

@@ -33,43 +33,30 @@ export class Reveal implements OnInit, OnDestroy {
   }
 }
 
-/** Incline légèrement l'élément en 3D selon la position de la souris. */
-@Directive({
-  selector: '[tilt]',
-  host: { class: 'tilt', '(pointermove)': 'move($event)', '(pointerleave)': 'reset()' },
-})
-export class Tilt {
-  private readonly el = inject(ElementRef<HTMLElement>);
+/** Lumière qui suit la souris : dévoile un peu plus le portrait autour du curseur. */
+@Directive({ selector: '[lamp]', host: { '(pointermove)': 'move($event)', '(pointerleave)': 'off()' } })
+export class Lamp implements OnDestroy {
+  private readonly node = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private frame = 0;
 
   move(e: PointerEvent): void {
-    if (prefersReducedMotion() || e.pointerType !== 'mouse') return;
-    const node = this.el.nativeElement as HTMLElement;
-    const r = node.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    node.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
-    node.style.setProperty('--ry', `${(x * 9).toFixed(2)}deg`);
-    node.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
-    node.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
+    if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    cancelAnimationFrame(this.frame);
+    this.frame = requestAnimationFrame(() => {
+      const r = this.node.getBoundingClientRect();
+      this.node.style.setProperty('--lx', `${e.clientX - r.left}px`);
+      this.node.style.setProperty('--ly', `${e.clientY - r.top}px`);
+      this.node.classList.add('lit');
+    });
   }
 
-  reset(): void {
-    const s = (this.el.nativeElement as HTMLElement).style;
-    s.setProperty('--rx', '0deg');
-    s.setProperty('--ry', '0deg');
+  off(): void {
+    cancelAnimationFrame(this.frame);
+    this.node.classList.remove('lit');
   }
-}
 
-/** Halo qui suit le curseur à l'intérieur de l'élément. */
-@Directive({ selector: '[spotlight]', host: { class: 'spotlight', '(pointermove)': 'move($event)' } })
-export class Spotlight {
-  private readonly el = inject(ElementRef<HTMLElement>);
-
-  move(e: PointerEvent): void {
-    const node = this.el.nativeElement as HTMLElement;
-    const r = node.getBoundingClientRect();
-    node.style.setProperty('--sx', `${e.clientX - r.left}px`);
-    node.style.setProperty('--sy', `${e.clientY - r.top}px`);
+  ngOnDestroy(): void {
+    cancelAnimationFrame(this.frame);
   }
 }
 

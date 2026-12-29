@@ -1,8 +1,16 @@
 export type Lang = 'fr' | 'en';
 export type Text = Record<Lang, string>;
 
+/** Portrait fondu dans l'en-tête. `null` : seul le dégradé s'affiche. */
+export interface Portrait {
+  wide: string;
+  narrow: string;
+  alt: Text;
+}
+export const PORTRAIT: Portrait | null = null;
+
 export interface Project {
-  title: string;
+  title: Text;
   kind: Text;
   summary: Text;
   features: Text[];
@@ -14,14 +22,14 @@ export interface Project {
 export interface FeaturedProject extends Project {
   role?: Text;
   links: { label: Text; url: string }[];
-  images: { src: string; alt: string }[];
+  images: { src: string; alt: Text; width: number; height: number }[];
   shots: 'wide' | 'phones';
 }
 
 export interface SkillGroup {
   title: Text;
   context: Text;
-  items: string[];
+  items: (string | Text)[];
 }
 
 export interface Milestone {
@@ -35,39 +43,59 @@ export interface Milestone {
 
 export const FEATURED: FeaturedProject[] = [
   {
-    title: 'ArchiFlow',
+    title: { fr: 'ArchiFlow', en: 'ArchiFlow' },
     kind: { fr: 'Projet personnel, version 1.0', en: 'Personal project, version 1.0' },
     summary: {
-      fr: 'Gestionnaire d’archives et de documents pour les entreprises : chaque fichier est versionné, classé et accessible seulement aux bonnes personnes.',
+      fr: 'Gestionnaire d’archives et de documents pour les entreprises : chaque fichier est versionné, classé et accessible seulement aux bonnes personnes.',
       en: 'A document and archive manager for companies: every file is versioned, filed and only reachable by the right people.',
     },
     features: [
-      { fr: 'API REST Django sécurisée : JWT avec rotation, limitation des tentatives, fichiers vérifiés et jamais publics', en: 'Secure Django REST API: rotating JWT, rate limiting, verified files never served publicly' },
-      { fr: 'Droits fins par document : consulter, modifier, télécharger, gérer l’accès', en: 'Per-document permissions: view, edit, download, manage access' },
+      { fr: 'API REST Django sécurisée : JWT avec rotation, limitation des tentatives, fichiers vérifiés et jamais publics', en: 'Secure Django REST API: rotating JWT, rate limiting, verified files never served publicly' },
+      { fr: 'Droits fins par document : consulter, modifier, télécharger, gérer l’accès', en: 'Per-document permissions: view, edit, download, manage access' },
       { fr: 'Versions avec empreinte SHA-256 et journal de toutes les actions', en: 'Versioning with SHA-256 checksums and a full activity log' },
-      { fr: 'Plus de 200 tests automatisés : Pytest, Vitest et Playwright (bout en bout)', en: '200+ automated tests: Pytest, Vitest and Playwright (end to end)' },
-      { fr: 'CI/CD GitHub Actions : lint, scans de sécurité, tests, images Docker, déploiement', en: 'GitHub Actions CI/CD: linting, security scans, tests, Docker images, deployment' },
+      { fr: 'Plus de 200 tests automatisés : Pytest, Vitest et Playwright (bout en bout)', en: '200+ automated tests: Pytest, Vitest and Playwright (end to end)' },
+      { fr: 'CI/CD GitHub Actions : lint, scans de sécurité, tests, images Docker', en: 'GitHub Actions CI/CD: linting, security scans, tests, Docker images' },
     ],
     stack: ['React 19', 'Django REST', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Pytest', 'Playwright', 'Tailwind CSS'],
-    links: [{ label: { fr: 'Voir le code sur GitHub', en: 'View the code on GitHub' }, url: 'https://github.com/JESSY2023-bit/ARCHIFLOW' }],
-    images: [{ src: '/projects/archiflow-dashboard.png', alt: 'Tableau de bord d’ArchiFlow' }],
+    links: [],
+    images: [{ src: '/projects/archiflow-dashboard.webp', alt: { fr: 'Tableau de bord d’ArchiFlow : totaux, ajouts par mois et documents par auteur', en: 'ArchiFlow dashboard: totals, uploads per month and documents by author' }, width: 1610, height: 484 }],
     shots: 'wide',
   },
   {
-    title: 'E-KMER',
+    title: { fr: 'ALIMMA', en: 'ALIMMA' },
+    kind: { fr: 'Projet personnel, MVP en développement', en: 'Personal project, MVP in development' },
+    summary: {
+      fr: 'Marketplace camerounaise pensée autour de la confiance : le vendeur n’est payé qu’une fois l’article remis et vérifié par l’acheteur.',
+      en: 'A Cameroonian marketplace built around trust: the seller is only paid once the buyer has received and checked the item.',
+    },
+    features: [
+      { fr: 'Code de remise : c’est l’acheteur qui déclenche le paiement du vendeur', en: 'Handover code: the buyer is the one who releases the seller’s payment' },
+      { fr: 'Recherche par catégorie, favoris, publication d’annonces et suivi de commande', en: 'Category search, favourites, listing publication and order tracking' },
+      { fr: 'API Django REST et interface React séparées', en: 'Separate Django REST API and React front end' },
+    ],
+    stack: ['React', 'Vite', 'Redux Toolkit', 'Django REST', 'PostgreSQL', 'Redis'],
+    links: [
+      { label: { fr: 'Voir le site', en: 'Visit the site' }, url: 'https://alimma.vercel.app' },
+      { label: { fr: 'Code sur GitHub', en: 'Code on GitHub' }, url: 'https://github.com/JESSY2023-bit/ALIMMA' },
+    ],
+    images: [{ src: '/projects/alimma-home.webp', alt: { fr: 'Page d’accueil d’ALIMMA', en: 'ALIMMA home page' }, width: 1280, height: 800 }],
+    shots: 'wide',
+  },
+  {
+    title: { fr: 'E-KMER', en: 'E-KMER' },
     kind: { fr: 'Projet de fin de licence, en équipe de 5', en: 'Final-year team project, 5 developers' },
     summary: {
-      fr: 'Marketplace pour acheter et vendre près de chez soi au Cameroun, découpée en trois applications React reliées à une API Django REST : boutique, administration et livraison.',
+      fr: 'Marketplace pour acheter et vendre près de chez soi au Cameroun, découpée en trois applications React reliées à une API Django REST : boutique, administration et livraison.',
       en: 'A marketplace to buy and sell locally in Cameroon, split into three React apps connected to a Django REST API: storefront, admin and delivery.',
     },
     role: {
-      fr: 'Mon rôle : premier contributeur du tableau de bord admin, créateur de l’application livreur, et intégration front de la boutique.',
+      fr: 'Mon rôle : premier contributeur du tableau de bord admin, créateur de l’application livreur, et intégration front de la boutique.',
       en: 'My role: top contributor to the admin dashboard, creator of the delivery app, and front-end work on the storefront.',
     },
     features: [
-      { fr: 'Admin : architecture (layout, barre latérale, routes), couche de services branchée sur l’API, statistiques avec Recharts, pages utilisateurs, produits et ventes, i18n', en: 'Admin: architecture (layout, sidebar, routes), service layer wired to the API, Recharts statistics, users, products and sales pages, i18n' },
-      { fr: 'Livreur : tableau de bord du livreur et traduction FR/EN, de zéro', en: 'Delivery: driver dashboard and FR/EN translation, from scratch' },
-      { fr: 'Boutique : en-tête et menu responsive, layout commun, pages vendeur, offres populaires', en: 'Storefront: responsive header and menu, shared layout, seller pages, popular offers' },
+      { fr: 'Admin : architecture (layout, barre latérale, routes), couche de services branchée sur l’API, statistiques avec Recharts, pages utilisateurs, produits et ventes, i18n', en: 'Admin: architecture (layout, sidebar, routes), service layer wired to the API, Recharts statistics, users, products and sales pages, i18n' },
+      { fr: 'Livreur : tableau de bord du livreur et traduction FR/EN, de zéro', en: 'Delivery: driver dashboard and FR/EN translation, from scratch' },
+      { fr: 'Boutique : en-tête et menu responsive, layout commun, pages vendeur, offres populaires', en: 'Storefront: responsive header and menu, shared layout, seller pages, popular offers' },
       { fr: 'Travail en branches, fusions et résolution de conflits avec l’équipe', en: 'Branch-based teamwork, merges and conflict resolution' },
     ],
     stack: ['React', 'Vite', 'Tailwind CSS', 'DaisyUI', 'Axios', 'Recharts', 'i18next', 'Django REST'],
@@ -77,8 +105,8 @@ export const FEATURED: FeaturedProject[] = [
       { label: { fr: 'Livreur', en: 'Delivery' }, url: 'https://github.com/Brayann-hub-cmd/delivery_ekmer' },
     ],
     images: [
-      { src: '/projects/e-kmer-home.png', alt: 'Page d’accueil d’E-KMER sur mobile' },
-      { src: '/projects/e-kmer-products.png', alt: 'Liste des produits d’E-KMER sur mobile' },
+      { src: '/projects/e-kmer-home.webp', alt: { fr: 'Page d’accueil d’E-KMER sur mobile', en: 'E-KMER home page on mobile' }, width: 768, height: 1563 },
+      { src: '/projects/e-kmer-products.webp', alt: { fr: 'Liste des produits d’E-KMER sur mobile', en: 'E-KMER product list on mobile' }, width: 768, height: 1563 },
     ],
     shots: 'phones',
   },
@@ -86,7 +114,7 @@ export const FEATURED: FeaturedProject[] = [
 
 export const OTHER_PROJECTS: Project[] = [
   {
-    title: 'Ce portfolio',
+    title: { fr: 'Ce portfolio', en: 'This portfolio' },
     kind: { fr: 'Projet personnel', en: 'Personal project' },
     summary: {
       fr: 'Application Angular 20 bilingue avec thème clair et sombre, construite avec les signals et Tailwind CSS.',
@@ -97,24 +125,24 @@ export const OTHER_PROJECTS: Project[] = [
     url: 'https://github.com/JESSY2023-bit/My-portfolio',
   },
   {
-    title: 'Aliette Shopping',
+    title: { fr: 'Aliette Shopping', en: 'Aliette Shopping' },
     kind: { fr: 'Projet académique', en: 'Academic project' },
     summary: {
-      fr: 'Boutique de vêtements en ligne : catalogue, panier et passage de commande.',
+      fr: 'Boutique de vêtements en ligne : catalogue, panier et passage de commande.',
       en: 'Online clothing store: catalogue, cart and checkout.',
     },
     features: [],
     stack: ['Web', 'E-commerce'],
   },
   {
-    title: 'Gestion des requêtes universitaires',
+    title: { fr: 'Gestion des requêtes universitaires', en: 'University request tracker' },
     kind: { fr: 'Projet collaboratif', en: 'Team project' },
     summary: {
       fr: 'Application web pour déposer et suivre les requêtes des étudiants auprès de l’administration.',
       en: 'Web app for students to file requests and track them with the administration.',
     },
     features: [],
-    stack: ['Web', 'Travail en équipe'],
+    stack: ['Web'],
   },
 ];
 
@@ -132,7 +160,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: { fr: 'Qualité et DevOps', en: 'Quality and DevOps' },
     context: { fr: 'Mis en place de bout en bout sur ArchiFlow', en: 'Set up end to end on ArchiFlow' },
-    items: ['Docker', 'GitHub Actions (CI/CD)', 'Pytest', 'Vitest', 'Playwright', 'Nginx', 'Audit de sécurité'],
+    items: ['Docker', 'GitHub Actions (CI/CD)', 'Pytest', 'Vitest', 'Playwright', 'Nginx', { fr: 'Audit de sécurité', en: 'Security auditing' }],
   },
   {
     title: { fr: 'Conception', en: 'Design' },
@@ -162,7 +190,7 @@ export const MILESTONES: Milestone[] = [
     place: 'IUT de Douala',
     branch: false,
     details: [
-      { fr: 'Projet de fin d’études : E-KMER, marketplace en équipe de 5', en: 'Final project: E-KMER, a marketplace built by a team of 5' },
+      { fr: 'Projet de fin d’études : E-KMER, marketplace en équipe de 5', en: 'Final project: E-KMER, a marketplace built by a team of 5' },
     ],
   },
   {
@@ -195,17 +223,4 @@ export const MILESTONES: Milestone[] = [
     branch: false,
     details: [],
   },
-];
-
-/** Rôles affichés en rotation dans l'en-tête. */
-export const ROLES: Text[] = [
-  { fr: 'Développeur full-stack', en: 'Full-stack developer' },
-  { fr: 'Développeur back-end NestJS', en: 'NestJS back-end developer' },
-  { fr: 'Concepteur d’API REST', en: 'REST API builder' },
-];
-
-/** Bandeau défilant sous l'en-tête : uniquement des technologies réellement utilisées. */
-export const STACK_STRIP: string[] = [
-  'TypeScript', 'NestJS', 'MongoDB', 'Angular', 'Python', 'Django REST',
-  'PostgreSQL', 'React', 'Docker', 'GitHub Actions', 'Playwright', 'Tailwind CSS', 'Git',
 ];

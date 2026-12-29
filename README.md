@@ -7,7 +7,7 @@ moyens de me contacter.
 ## Aperçu
 
 Le portfolio est une application Angular moderne, responsive et au design sur mesure
-(vert sarcelle et ambre). Il propose une navigation fluide sur une page unique, un thème clair et
+(indigo et terre cuite). Il propose une navigation fluide sur une page unique, un thème clair et
 sombre, ainsi qu'une interface bilingue français/anglais.
 
 ## Fonctionnalités
@@ -15,11 +15,13 @@ sombre, ainsi qu'une interface bilingue français/anglais.
 - Design responsive adapté aux écrans desktop, tablette et mobile.
 - En-tête fixe avec navigation vers les différentes sections.
 - Menu hamburger mobile ouvrable et refermable au clic.
+- Portrait discret, fondu dans le dégradé de l'en-tête (`PORTRAIT` dans `portfolio.data.ts`).
+- Animations au défilement, désactivées si le visiteur a demandé moins de mouvement.
 - Traduction complète de l'interface en français et en anglais.
 - Fichiers de traduction centralisés dans `src/assets/i18n/fr.json` et `en.json`.
 - Bascule entre thème sombre et thème clair.
-- Présentation des compétences avec les logos des technologies.
-- Cartes de projets avec captures d'écran et liens vers GitHub.
+- Compétences classées selon l'endroit où elles ont été utilisées.
+- Projets avec captures d'écran et liens vers les codes publics.
 - Parcours présenté sous forme de graphe « git log » (études et expériences).
 - Liens directs vers GitHub, LinkedIn et l'adresse email.
 - Téléchargement du CV au format PDF.
@@ -32,6 +34,16 @@ Plateforme de gestion documentaire avec authentification, gestion des rôles, ar
 versions et tableau de bord.
 
 **Technologies :** React, Django REST, PostgreSQL, Tailwind CSS.
+
+### ALIMMA
+
+Marketplace camerounaise, MVP en développement : [alimma.vercel.app](https://alimma.vercel.app).
+
+**Technologies :** React, Django REST, PostgreSQL, Redis.
+
+### E-KMER
+
+Marketplace réalisée en équipe de 5 pour le projet de fin de licence.
 
 ### Autres projets
 
@@ -48,8 +60,6 @@ Ce portfolio lui-même, construit à partir d'Angular, TypeScript et Tailwind CS
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/) 4
 - [RxJS](https://rxjs.dev/)
-- Angular `HttpClient` pour le chargement des traductions JSON
-- Devicon pour les logos des technologies
 
 ## Prérequis
 
@@ -92,6 +102,7 @@ src/
 │   ├── app.html              # Structure des sections du portfolio
 │   ├── app.css               # Styles spécifiques au portfolio
 │   ├── app.config.ts         # Configuration Angular
+│   ├── motion.ts             # Animations au défilement et à la souris
 │   ├── portfolio.data.ts     # Données des projets et compétences
 │   └── translation.service.ts # Service de traduction
 ├── assets/
@@ -102,7 +113,6 @@ src/
 
 public/
 ├── projects/                 # Captures des projets
-├── avatar-3d.png             # Avatar utilisé dans la section d'accueil
 └── CV_Jessy_Odriv.pdf        # CV téléchargeable
 ```
 

@@ -1,31 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #eef0f4;
+  --bg: #f2f3f9;
   --surface: #ffffff;
-  --ink: #121a2b;
-  --muted: #586378;
-  --line: #d5dae3;
-  --accent: #0f766e;
-  --accent-ink: #ffffff;
-  --accent-soft: #d6efec;
-  --node: #d99a14;
-  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-  --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --ink: #141936;
+  --muted: #545b7c;
+  --line: #d6d9e8;
+  --accent: #b03f19;
+  --branch: #4a55c4;
+  --stage: #dfe2f3;
+  /* Bandes de nuit (en-tête, contact) : identiques dans les deux thèmes */
+  --night: #0b0f26;
+  --indigo: #2f3a96;
+  --clay: #c4502b;
+  --hot: #ff9468;
+  --on-night: #f1f2fb;
+  --on-night-muted: #c3c8e4;
+  --sans: 'Archivo', 'Segoe UI', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #0e141b;
-  --surface: #161f2a;
-  --ink: #e8edf3;
-  --muted: #98a4b5;
-  --line: #273342;
-  --accent: #3cc6b0;
-  --accent-ink: #062a25;
-  --accent-soft: #123a36;
-  --node: #f2b84b;
+  --bg: #0f1330;
+  --surface: #171c40;
+  --ink: #eef0fb;
+  --muted: #a9b0d2;
+  --line: #2b3263;
+  --accent: #ff9468;
+  --branch: #98a2ff;
+  --stage: #1c2250;
   color-scheme: dark;
 }
 
@@ -34,12 +39,16 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--body);
+  font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color .25s, color .25s;
 }
+::selection { background: var(--clay); color: #fff; }
+
+/* Changement de thème : le cercle est animé depuis app.ts */
+.vt-circle::view-transition-old(root),
+.vt-circle::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
