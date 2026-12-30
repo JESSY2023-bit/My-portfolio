@@ -1,50 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f2f3f9;
-  --surface: #ffffff;
-  --ink: #141936;
-  --muted: #545b7c;
-  --line: #d6d9e8;
-  --accent: #b03f19;
-  --branch: #4a55c4;
-  --stage: #dfe2f3;
-  /* Bandes de nuit (en-tête, contact) : identiques dans les deux thèmes */
-  --night: #0b0f26;
-  --indigo: #2f3a96;
-  --clay: #c4502b;
-  --hot: #ff9468;
-  --on-night: #f1f2fb;
-  --on-night-muted: #c3c8e4;
-  --sans: 'Archivo', 'Segoe UI', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  /* Constantes de la marque : noir et bleu ciel */
+  --night: #06090d;
+  --sky: #7fcdf6;
+  --on-night: #eef7fc;
+  --on-night-muted: #b3c4d0;
+
+  --bg: #eef8fe;
+  --ink: #06090d;
+  --muted: #435867;
+  --line: #bcd7e6;
+  --accent: #07608f;
+
+  --bar: 4.25rem;
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --sans: 'Sofia Sans', 'Segoe UI', system-ui, sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #0f1330;
-  --surface: #171c40;
-  --ink: #eef0fb;
-  --muted: #a9b0d2;
-  --line: #2b3263;
-  --accent: #ff9468;
-  --branch: #98a2ff;
-  --stage: #1c2250;
+  --bg: #06090d;
+  --ink: #eef7fc;
+  --muted: #a3b6c3;
+  --line: #20303c;
+  --accent: #7fcdf6;
   color-scheme: dark;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.25rem; background: var(--night); }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--clay); color: #fff; }
+::selection { background: var(--night); color: var(--sky); }
 
 /* Changement de thème : le cercle est animé depuis app.ts */
 .vt-circle::view-transition-old(root),
@@ -52,5 +47,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }

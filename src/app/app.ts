@@ -1,11 +1,11 @@
-import { Component, DestroyRef, NgZone, afterNextRender, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, NgZone, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { TranslationService } from './translation.service';
 import { FEATURED, MILESTONES, OTHER_PROJECTS, PORTRAIT, SKILL_GROUPS, Text } from './portfolio.data';
-import { Lamp, Reveal, ScrollProgress, prefersReducedMotion } from './motion';
+import { Reveal, SlatLight, Track, prefersReducedMotion } from './motion';
 
 @Component({
   selector: 'app-root',
-  imports: [Reveal, Lamp, ScrollProgress],
+  imports: [Reveal, SlatLight, Track],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -13,12 +13,17 @@ export class App {
   private readonly i18n = inject(TranslationService);
   private readonly zone = inject(NgZone);
   protected readonly language = this.i18n.language;
-  protected readonly dark = signal(
-    typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches,
-  );
+  /** Noir et bleu ciel par défaut ; le thème clair reste au choix du visiteur. */
+  protected readonly dark = signal(true);
   protected readonly menuOpen = signal(false);
-  protected readonly overHero = signal(true);
   protected readonly active = signal('');
+  /** Étape du parcours ouverte : la plus récente au départ. */
+  protected readonly openStep = signal(0);
+
+  protected readonly name = ['Jessy', 'Odriv'];
+  protected readonly slats = Array.from({ length: 12 }, (_, i) => i);
+  protected readonly shutters = Array.from({ length: 8 }, (_, i) => i);
+  protected readonly lead = computed(() => this.i18n.translate('aboutText1').split(' '));
 
   protected readonly portrait = PORTRAIT;
   protected readonly featured = FEATURED;
@@ -35,7 +40,7 @@ export class App {
       document.documentElement.lang = this.language();
     });
 
-    // Section en cours de lecture : lien du menu souligné, et barre transparente en haut de page.
+    // Section en cours de lecture : lien du menu souligné.
     afterNextRender(() => {
       const spy = new IntersectionObserver(
         (entries) => {
@@ -45,13 +50,7 @@ export class App {
       );
       document.querySelectorAll('main > section[id]').forEach((s) => spy.observe(s));
 
-      const top = new IntersectionObserver(([e]) => this.overHero.set(e.isIntersecting));
-      top.observe(document.getElementById('hero-top')!);
-
-      destroyRef.onDestroy(() => {
-        spy.disconnect();
-        top.disconnect();
-      });
+      destroyRef.onDestroy(() => spy.disconnect());
     });
   }
 

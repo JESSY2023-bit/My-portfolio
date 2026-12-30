@@ -7,7 +7,7 @@ moyens de me contacter.
 ## Aperçu
 
 Le portfolio est une application Angular moderne, responsive et au design sur mesure
-(indigo et terre cuite). Il propose une navigation fluide sur une page unique, un thème clair et
+(noir et bleu ciel). Il propose une navigation fluide sur une page unique, un thème clair et
 sombre, ainsi qu'une interface bilingue français/anglais.
 
 ## Fonctionnalités
@@ -15,14 +15,15 @@ sombre, ainsi qu'une interface bilingue français/anglais.
 - Design responsive adapté aux écrans desktop, tablette et mobile.
 - En-tête fixe avec navigation vers les différentes sections.
 - Menu hamburger mobile ouvrable et refermable au clic.
-- Portrait discret, fondu dans le dégradé de l'en-tête (`PORTRAIT` dans `portfolio.data.ts`).
-- Animations au défilement, désactivées si le visiteur a demandé moins de mouvement.
+- Portrait discret, vu entre des lames noires qu'une lumière éclaire au doigt ou à la souris
+  (`PORTRAIT` dans `portfolio.data.ts`).
+- Animations au défilement sur ordinateur et mobile ; de simples fondus si le visiteur a demandé moins de mouvement.
 - Traduction complète de l'interface en français et en anglais.
 - Fichiers de traduction centralisés dans `src/assets/i18n/fr.json` et `en.json`.
-- Bascule entre thème sombre et thème clair.
+- Thème sombre par défaut, thème clair au choix.
 - Compétences classées selon l'endroit où elles ont été utilisées.
 - Projets avec captures d'écran et liens vers les codes publics.
-- Parcours présenté sous forme de graphe « git log » (études et expériences).
+- Parcours présenté en lames verticales à ouvrir (études et expériences).
 - Liens directs vers GitHub, LinkedIn et l'adresse email.
 - Téléchargement du CV au format PDF.
 
